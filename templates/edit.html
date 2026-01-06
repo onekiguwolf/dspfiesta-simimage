@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimImage | Editor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .comparison {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .comparison-item {
+            flex: 1;
+            text-align: center;
+        }
+        .comparison-item img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        .control-group {
+            margin: 15px 0;
+        }
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .control-group input[type="range"] {
+            width: 100%;
+            max-width: 300px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .buttons button, .buttons form button {
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .buttons button:hover, .buttons form button:hover {
+            background-color: #0056b3;
+        }
+        .buttons button.danger {
+            background-color: #dc3545;
+        }
+        .buttons button.danger:hover {
+            background-color: #c82333;
+        }
+        .buttons button.success, .buttons form button.success {
+            background-color: #28a745;
+        }
+        .buttons button.success:hover, .buttons form button.success:hover {
+            background-color: #218838;
+        }
+        .graph-section {
+            margin: 20px 0;
+        }
+        .graph-section h3 {
+            margin-bottom: 10px;
+        }
+        .graph-selection {
+            margin: 10px 0;
+        }
+        .graph-selection button {
+            padding: 8px 12px;
+            font-size: 12px;
+            margin-right: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .graph-selection button:hover {
+            background-color: #0056b3;
+        }
+        #graphImage {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: none;
+        }
+        .footer-section {
+            background-color: white;
+            border-top: 2px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>SimImage Image Processing Tool: DSP Fiesta Group 4612</h2>
+        <h1>Image Editor</h1>
+        <p>Welcome to the Editor! Feel free to edit your image according to how you want it!</p>
+
+        <h3>Side-by-Side Comparison:</h3>
+        <div class="comparison">
+            <div class="comparison-item">
+                <h4>Original Image</h4>
+                <img id="originalImg" alt="Original Image">
+            </div>
+            <div class="comparison-item">
+                <h4>Current Edited Image</h4>
+                <img id="editedImg" src="{{ url_for('static', filename=image_url) }}" alt="Edited Image" style="max-width: 100%; height: auto; border: 2px solid #ddd; border-radius: 4px;">
+            </div>
+        </div>
+
+        <h3>Image Editing Options:</h3>
+        <p>Note: It is recommended to make changes one at a time.</p>
+        
+        <div class="controls">
+            <form action="/edit/{{ session_id }}" method="post">
+                <div class="control-group">
+                    <label for="brightness">Brightness (0 to 100, 50 = normal):</label>
+                    <input id="brightness" type="range" min="0" max="100" name="brightness" value="50">
+                    <span style="margin-left: 10px;">50</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="grayscale">Grayscale (0 to 100):</label>
+                    <input id="grayscale" type="range" min="0" max="100" name="grayscale" value="0">
+                    <span style="margin-left: 10px;">0</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="blur">Blur (0 to 50):</label>
+                    <input id="blur" type="range" min="0" max="50" name="blur" value="0">
+                    <span style="margin-left: 10px;">0</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="sharpen">Sharpen (0 to 100):</label>
+                    <input id="sharpen" type="range" min="0" max="100" name="sharpen" value="0">
+                    <span style="margin-left: 10px;">0</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="noise">Noise/Distortion (0 to 100):</label>
+                    <input id="noise" type="range" min="0" max="100" name="noise" value="0">
+                    <span style="margin-left: 10px;">0</span>
+                </div>
+
+                <button type="submit" class="success">Apply Edits</button>
+            </form>
+        </div>
+
+        <div class="buttons">
+            <form action="/reset/{{ session_id }}" method="post" style="display:inline;">
+                <button type="submit">Reset to Original</button>
+            </form>
+            <button id="randomBtn" class="success">🎲 Randomize Effects</button>
+            <button id="downloadBtn" class="success">⬇️ Download Image</button>
+            <form id="cleanupForm" style="display:inline;">
+                <button type="submit" class="danger">🗑️ Delete Session</button>
+            </form>
+        </div>
+
+        <div class="graph-section">
+            <h3>Signal Analysis:</h3>
+            <p>View histograms and signal data for each effect:</p>
+            <div class="graph-selection">
+                <button onclick="showGraph('brightness')">Brightness</button>
+                <button onclick="showGraph('grayscale')">Grayscale</button>
+                <button onclick="showGraph('blur')">Blur</button>
+                <button onclick="showGraph('sharpen')">Sharpen</button>
+                <button onclick="showGraph('noise')">Noise</button>
+                <button onclick="showGraph('current')">Cumulative</button>
+            </div>
+            <img id="graphImage" alt="Signal Graph">
+        </div>
+    </div>
+
+    <div class="footer-section">
+        <p>&copy; 2024 DSP Fiesta Group 4612</p>
+    </div>
+
+    <script>
+        // Update slider value displays
+        ['brightness', 'grayscale', 'blur', 'sharpen', 'noise'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                this.parentElement.querySelector('span').textContent = this.value;
+            });
+        });
+
+        // Load and display original image
+        fetch('/original/{{ session_id }}')
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    console.error('Error loading original:', data.error);
+                } else {
+                    document.getElementById('originalImg').src = '{{ url_for("static", filename="") }}' + data.url + '?t=' + Date.now();
+                }
+            })
+            .catch(err => console.error('Fetch error:', err));
+
+        // Cache-bust edited image on load so it shows any recent changes
+        (function() {
+            const e = document.getElementById('editedImg');
+            if (e) {
+                e.src = e.src + '?t=' + Date.now();
+            }
+        })();
+
+        // Signal graph viewer — send current slider values so we can apply effect-only
+        function showGraph(effect) {
+            const img = document.getElementById('graphImage');
+            const params = new URLSearchParams({
+                brightness: document.getElementById('brightness').value,
+                grayscale: document.getElementById('grayscale').value,
+                blur: document.getElementById('blur').value,
+                sharpen: document.getElementById('sharpen').value,
+                noise: document.getElementById('noise').value
+            });
+            console.log('Loading graph for effect:', effect, params.toString());
+            // append timestamp to bust caches
+            img.src = '/signal/{{ session_id }}/' + effect + '?' + params.toString() + '&t=' + Date.now();
+            img.style.display = 'block';
+            img.onerror = function() {
+                console.error('Failed to load graph for:', effect);
+                alert('Failed to load signal graph. Check browser console for details.');
+            };
+            img.onload = function() {
+                console.log('Graph loaded successfully');
+            };
+        }
+
+        // Download image
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            window.location.href = '/download/{{ session_id }}';
+        });
+
+        // Randomize effects
+        document.getElementById('randomBtn').addEventListener('click', function() {
+            fetch('/randomize/{{ session_id }}', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('brightness').value = data.brightness;
+                    document.getElementById('brightness').parentElement.querySelector('span').textContent = data.brightness;
+                    document.getElementById('grayscale').value = data.grayscale;
+                    document.getElementById('grayscale').parentElement.querySelector('span').textContent = data.grayscale;
+                    document.getElementById('blur').value = data.blur;
+                    document.getElementById('blur').parentElement.querySelector('span').textContent = data.blur;
+                    document.getElementById('sharpen').value = data.sharpen;
+                    document.getElementById('sharpen').parentElement.querySelector('span').textContent = data.sharpen;
+                    document.getElementById('noise').value = data.noise;
+                    document.getElementById('noise').parentElement.querySelector('span').textContent = data.noise;
+                    // Reload current image
+                    const img = document.querySelector('.comparison-item img:nth-child(2)');
+                    img.src = img.src + '?t=' + Date.now();
+                });
+        });
+
+        // Cleanup form
+        document.getElementById('cleanupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(confirm('Are you sure you want to delete this session and remove all temporary files?')) {
+                fetch('/cleanup/{{ session_id }}', { method: 'POST' })
+                    .then(() => window.location.href = '/');
+            }
+        });
+    </script>
+    <footer>
+        <p>&copy; 2026 DSP Fiesta Group 4612</p>
+    </footer>
+</body>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimImage | Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .upload-section {
+            margin: 30px 0;
+        }
+        .upload-section label {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .upload-input {
+            padding: 10px;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        .upload-input:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+        }
+        .upload-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #28a745;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .upload-btn:hover {
+            background-color: #218838;
+        }
+        .footer-section {
+            background-color: white;
+            border-top: 2px solid #ddd;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        .info-text {
+            color: #666;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SimImage Image Processing Tool</h1>
+        <p class="subtitle">DSP Fiesta Group 4612</p>
+        
+        <div class="info-text">
+            <p>Welcome to SimImage! To start your DSP Journey into Image Manipulation, upload an image and explore:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>Brightness & Contrast Adjustment</li>
+                <li>Grayscale Conversion</li>
+                <li>Blur & Sharpening Filters</li>
+                <li>Noise & Distortion Effects</li>
+                <li>Signal Analysis Graphs</li>
+                <li>Download with Watermark</li>
+            </ul>
+        </div>
+
+        <div class="upload-section">
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <label for="imageUpload">📤 Upload an image to start!</label>
+                <input type="file" id="imageUpload" name="imageUpload" accept="image/*" class="upload-input" required>
+                <button type="submit" class="upload-btn">Upload & Begin Editing</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer-section">
+        <p>&copy; 2026 DSP Fiesta Group 4612</p>
+    </div>
+</body>
